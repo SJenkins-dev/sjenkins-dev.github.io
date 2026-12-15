@@ -2,13 +2,20 @@
 import client from '../../tina/__generated__/client';
 import HomePage from "../../tina/pages/HomePage.tsx";
 import PageComponent from '../components/PageComponent.astro';
-import PortfolioLoop from '../components/partials/Portfolio/PortfolioLoop.astro';
 const data = await client.queries.page({relativePath: "home.mdx"});
+
+// fetch the featured projects at build time
+const projectResponse = await client.queries.projectConnection({
+filter: {
+	featured: {eq:true},
+	}
+});
+
+const featuredProjects = projectResponse.data.projectConnection.edges || [];
 ---
 
 		<PageComponent>
-		<HomePage {...data} client:tina />
-		<PortfolioLoop/>
+		<HomePage {...data} featuredProjects = {featuredProjects} client:load />
 		</PageComponent>
 
 		

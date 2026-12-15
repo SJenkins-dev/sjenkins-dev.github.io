@@ -1,7 +1,7 @@
 import { tinaField, useTina } from "tinacms/dist/react";
 import type { PageQuery, PageQueryVariables } from "../__generated__/types";
 import HeroBlock from "../../src/components/partials/Blocks/HeroBlock";
-import SkillsBlock from "../../src/components/partials/Blocks/SkillsBlock";
+import AboutBlock from "../../src/components/partials/Blocks/AboutBlock";
 
 type Props = {
 	variables: PageQueryVariables;
@@ -25,8 +25,8 @@ const TinaPage = (props: Props) => {
 							case "PageBlocksHeroBlock": {
 								return <HeroBlock key={i} {...block}/>
 							}
-							case "PageBlocksSkillsBlock": {
-								return <SkillsBlock key={i} {...block}/>
+							case "PageBlocksAboutBlock": {
+								return <AboutBlock key={i} {...block}/>
 							}
 			
 						}

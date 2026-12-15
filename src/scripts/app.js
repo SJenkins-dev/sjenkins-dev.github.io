@@ -1,22 +1,17 @@
 function makeRipples(){
 
   $(function(){
-    var ocean = document.getElementById('ocean');
-    var disp = ocean.style.display;  // don't worry about previous display style
-
-    if (ocean.length !== 0){
     setTimeout(function(){
-        ocean.style.display = disp;
-       
         $(".hero-section").ripples({
             resolution: 512,
             dropRadius: 20,
             perturbance: 0.04,
-        })
+            interactive: true,
+          })
 
     },20); // you can play with this timeout to make it as short as possible
-}
 })
+
 };
 
 const storageKey = 'theme-preference';
@@ -79,7 +74,7 @@ function preloadPageContent(){
 
 
 
-document.addEventListener('astro:page-load', () => {
+document.addEventListener('astro:page-load', (event) => {
         // set on load so screen readers can see latest value on the button
         reflectPreference()
     
@@ -88,10 +83,10 @@ document.addEventListener('astro:page-load', () => {
           .querySelector('#theme-toggle')
           .addEventListener('click', onClick)
 
-
+          makeRipples();
 
 });
 
-document.addEventListener('astro:after-swap',  () => {preloadPageContent()}, { once: true });
 
-makeRipples();
+document.addEventListener('astro:after-swap',  () => {
+  preloadPageContent()}, { once: true });
