@@ -1,11 +1,13 @@
 ---
 import config from "../../../content/config/config.json";
-import FooterIconLink from "../../react/FooterIconLink"
+import FooterIconLink from "../../react/FooterIconLink";
+import {Logo} from "../../svg/logo.jsx";
 
 const today = new Date();
 ---
 	<footer class="copyright-footer">
 		<div class="site-wrapper">
+			
 			<nav role="navigation">
 				<ul class="internal-links">
 
@@ -21,12 +23,26 @@ const today = new Date();
 				</ul>
 				</nav>	
 
-
+			
+				<div class="row">
+					<div class="column">
 		<small>
 		<a href="https://tina.io" target="_blank" rel="noopener noreferrer">Powered by TinaCMS</a>
 		<br>
 		&copy; {today.getFullYear()}
 		{config.seo.siteOwner}. All rights reserved.
 		</small>
+		</div>
+
+			<div class="column">
+		   <div class="back-to-top">
+     <a href="#top" role="button" class="btn filled primary">
+		<span class="sr-only">Back to top</span>
+		<i class="fa-solid fa-arrow-up"></i>
+	</a> 
+    </div>
+
+  </div>
+	</div>
 	</div>
 	</footer>

@@ -12,12 +12,36 @@ export const ProjectCollection: Collection = {
     },
   },
   fields: [
+    {name:"blocks",
+    label:"Blocks",
+    type: 'object',
+    list:true,
+    templates:[
+      {
+      name: 'projectHeroBlock',
+      label: 'Project Hero Block',
+      fields: [
+      {
+      type: "image",
+      name: "heroImgSrc",
+      label: "Hero Image",
+      required: false,
+      },
+      ]
+      }
+    ]
+    },
     {
       type: "string",
       name: "title",
       label: "Title",
       isTitle: true,
       required: true,
+    },
+    {
+      type: 'boolean',
+      name: 'featured',
+      label: 'Feature this project?'
     },
     {
       type: "image",
@@ -36,18 +60,6 @@ export const ProjectCollection: Collection = {
       name: "client",
       label: "Client",
       required: true,
-    },
-    {
-      type: "string",
-      name: "clienturl",
-      label: "Client Website",
-      required: false,
-    },
-    {
-      type: "string",
-      name: "liveurl",
-      label: "Live Website",
-      required: false,
     },
     {
       type: "string",
@@ -72,9 +84,19 @@ export const ProjectCollection: Collection = {
     },
     {
       type: "string",
-      name: "deliverable",
+      name: "deliverables",
       label: "Deliverables",
       required: false,
+    },
+    {
+      type: "rich-text",
+      name: "challenge",
+      label: "Challenge"
+    },
+    {
+      type: "rich-text",
+      name: "solution",
+      label: "Solution"
     },
     {
       type: "rich-text",
@@ -101,6 +123,10 @@ export const ProjectCollection: Collection = {
         }
       ]
     },
+    {
+      type: "rich-text",
+      name: "closing",
+      label: "Closing"
+    },
   ],
 }
-

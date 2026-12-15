@@ -1,435 +1,430 @@
 @layer base {
-    @mixin vr($size) {
-        @if $size == text9xl {
-            @apply text-9xl;
-            @apply mt-[0.1875em];  
-            @apply mb-0;
-        }
-        @if $size == text8xl {
-            @apply text-8xl;
-            @apply mt-[0.2500em];  
-            @apply mb-0;
-        }
-        @if $size == text7xl {
-            @apply text-7xl;
-            @apply mt-[0.3333em];  
-            @apply mb-0;
-        }
-        @if $size == text6xl {
-            @apply text-6xl;
-            @apply mt-[0.4000em];  
-            @apply mb-0;
-        }
-        @if $size == text5xl {
-            @apply text-5xl;
-            @apply mt-[0.5000em];  
-            @apply mb-0;
-        }
-        @if $size == text4xl {
-            @apply text-4xl;
-            @apply mt-[0.6667em];  
-            @apply mb-0;
-        }
-        @if $size == text3xl {
-            @apply text-3xl;
-            @apply mt-[0.8000em];  
-            @apply mb-0;
-        }
-        @if $size == text2xl {
-            @apply text-2xl;
-            @apply mt-[1.0000em];  
-            @apply mb-0;
-        }
-        @if $size == textxl {
-            @apply text-xl;
-            @apply mt-[1.2000em];  
-            @apply mb-0;
-        }
-        @if $size == textlg {
-            @apply text-lg;
-            @apply mt-[1.3333em];  
-            @apply mb-0;
-        }
-        @if $size == textbase {
-            @apply text-base;
-            @apply mt-[1.5000em];  
-            @apply mb-0;
-        }
-        @if $size == textsm {
-            @apply text-sm;
-            @apply mt-[1.7143em];  
-            @apply mb-0;
-        }
-        @if $size == textxs {
-            @apply text-xs;
-            @apply mt-[2.0000em];  
-            @apply mb-0;
-        }
+  /*-------------------------------------------------------------*/
+  /* MIXINS: Vertical Rhythm & Typography                        */
+  /*-------------------------------------------------------------*/
+  @mixin vr($size) {
+    @if $size == text9xl {
+      @apply text-9xl mt-[0.1875em] mb-0;
+    } @else if $size == text8xl {
+      @apply text-8xl mt-[0.4em] mb-0;
+    } @else if $size == text7xl {
+      @apply text-7xl mt-[0.3333em] mb-0;
+    } @else if $size == text6xl {
+      @apply text-6xl mt-[0.4000em] mb-0;
+    } @else if $size == text5xl {
+      @apply text-5xl mt-[0.5000em] mb-0;
+    } @else if $size == text4xl {
+      @apply text-4xl mt-[0.6667em] mb-0;
+    } @else if $size == text3xl {
+      @apply text-3xl mt-[0.8000em] mb-0;
+    } @else if $size == text2xl {
+      @apply text-2xl mt-[1.0000em] mb-0;
+    } @else if $size == textxl {
+      @apply text-xl mt-[1.2000em] mb-0;
+    } @else if $size == textlg {
+      @apply text-lg mt-[1.3333em] mb-0;
+    } @else if $size == textbase {
+      @apply text-base mt-[1.5000em] mb-0;
+    } @else if $size == textsm {
+      @apply text-sm mt-[1.7143em] mb-0;
+    } @else if $size == textxs {
+      @apply text-xs mt-[2.0000em] mb-0;
+    }
+  }
+
+  @mixin hero-heading {
+    @apply max-w-[45ch] font-playfair font-semibold;
+    @include vr(text4xl);
+
+    @include screen(md) {
+      @include vr(text6xl);
+    }
+    @include screen(lg) {
+      @include vr(text8xl);
+    }
+  }
+
+  @mixin overline-text {
+    @apply font-lato uppercase tracking-widest text-xs;
+    border: 0 !important;
+  }
+
+  @mixin lede {
+    @include vr(textbase);
+    @apply font-lato;
+    @include vr(textlg);
+
+    @include screen(lg) {
+      @include vr(text2xl);
+      @apply max-w-[45ch];
+    }
+  }
+
+  @mixin copy {
+    @include vr(textbase);
+    @apply font-lato;
+    @include screen(lg) {
+      @include vr(textbase);
+    }
+  }
+
+  @mixin uppercase {
+    @apply uppercase tracking-wide;
+  }
+
+  @mixin project-client-name {
+    @include vr(textsm);
+    @include uppercase;
+    @apply font-bold font-lato;
+  }
+
+  @mixin subtitle {
+    @include vr(textbase); 
+    @apply font-semibold;
+  }
+
+  @mixin sub-heading {
+    @apply font-playfair;
+    @apply font-semibold;
+    @include vr(text2xl);
+    @include screen(sm) {
+      @include vr(text2xl);
+    }
+    @include screen(md) {
+      @include vr(text3xl);
+    }
+  }
+
+  /*-------------------------------------------------------------*/
+  /* GLOBAL BASE STYLES                                          */
+  /*-------------------------------------------------------------*/
+  a {
+    text-decoration: none;
+    @apply inline-flex items-center gap-x-2;
+  }
+
+  /*-------------------------------------------------------------*/
+  /* HERO SECTIONS                                               */
+  /*-------------------------------------------------------------*/
+  .hero-section {
+    @apply text-center;
+
+    .hero-title, 
+    .project-title {
+      h2 { @include hero-heading; }
+    }
+
+    .hero-title {
+      h2 {
+        @apply text-center max-w-[22ch];
       }
-
-
-
-      @mixin copy {
-        @include vr(textbase);
-        @apply font-lato;
-        @include screen(lg){
-            @include vr(textlg);
-        }
-      }
-
-      @mixin lede {
-        @include vr(textxl);
-        @apply font-lato;
-
-        @include screen(lg){
-            @include vr(text2xl);
-            @apply max-w-[45ch];
-        }
-      }
-
-      @mixin hero-heading{
-        @apply max-w-[35ch];
-        @apply font-barlow;
-        @apply font-semibold;
-        @include vr(text4xl);
-
-        @include screen(lg){
-            @include vr(text5xl);
-        }
-      }
-
-      @mixin hero-heading-hilite{
-            @apply font-playfair;
-            @apply italic;
-            @apply text-transparent;
-            @apply bg-clip-text;
-            @apply overflow-visible;
-            @apply px-0.5;
-            @apply font-black;
-      }
-
-      @mixin uppercase {
-        @apply uppercase;
-        @apply tracking-wide;
-      }
-
-      @mixin project-client-name{
-        @include vr(textsm);
-         @include uppercase;
-        @apply font-bold;
-        @apply font-lato;
-      }
-
-      @mixin sub-heading{
-        @apply font-barlow;
-        @apply font-semibold;
-        @include vr(text2xl);
-        @include screen(sm){
-            @include vr(text2xl);
-        }
-        @include screen(md){
-            @include vr(text3xl);
-        }
-      }
-
-
- /* HERO SECTIONS */
- /* ------------------------------- */  
-
-.hero-section, .hero-section.portfolio{
-
-    .hero-content {@apply text-center;}
-
-    .hero-title, .project-title {@include hero-heading;
+    }
     
-        strong {@include hero-heading-hilite();}
+    .hero-lede, 
+    .project-description {
+      p { @include lede; }
+    }
+
+    .meta-col {
+      @apply text-center;
+
+      @include screen(lg) {
+        @apply text-left;
+      }
     
+      h3 {
+        @apply mb-[24px];
+      }    
     }
 
-    .hero-lede, .project-description {@include lede;}
-
-    .cta-row {
-        @include vr(textxl);
-    .btn {@apply text-xl;
-         @apply mt-0;}      
+    .overline-text p, 
+    .client p, 
+    .meta-col h3 {
+      @apply font-lato uppercase tracking-widest text-center text-xs;
     }
 
-    .project-client-name, .project-client-name a {
-        @include project-client-name();
+    .meta-col h3, 
+    .client p, 
+    .project-title h2, 
+    .project-description p {
+      @include screen(lg) {
+        @apply text-left;
+      }
+    }
+  }
+
+
+  /*-------------------------------------------------------------*/
+  /* SKILLS SECTION                                              */
+  /*-------------------------------------------------------------*/
+  .about-section {
+    .overline-text {
+      h2, h3, h4 { @include overline-text; }
     }
 
-    .project-deliverables, .project-timeframe {
+    .intro-copy {
+      p {
         @include copy;
-        @apply font-lato;
+        @apply mt-auto;
+        &:first-of-type { @include lede; }
+      }   
 
-        strong {
-            @apply font-bold;}
-   
-        }
-}
-
-.hero-section.portfolio {
-    .project-title {@apply mt-0;}
-}
- /* ------------------------------- */
-
-
- /* SKILLS SECTION */
- /* ------------------------------- */  
-
-.skills-section{
-
-    h3 {@include sub-heading;}
-    
-    .intro{
-        p { @include copy;
-            @apply mr-auto;
+      h2 { @include overline-text; }
+      
+      h3 {
+        @apply font-playfair font-semibold;
+        @include vr(textxl);
         
-        @include screen(lg){
-            @apply max-w-[65ch];
+        @include screen(sm) {
+          @include vr(text4xl);
         }
-        
-        
+        @include screen(lg) {
+          @include vr(text5xl);
         }
-    }
-    
-    }
-
-/* ------------------------------- */
-
-
- /* CONTACT FORM SECTION */
- /* ------------------------------- */  
-.contact-form {
-    .form-title {@include hero-heading();
-        @apply text-center;
-        @apply mx-auto;
-    
-    strong {@include hero-heading-hilite();}
-    
+      }
+      
+      h4 { @include subtitle; }
     }
 
-    .form-grid {
-
-        label, .form-help {
-        @apply font-lato;}
-
-            label {
-                @apply text-xs;
-                @include uppercase; 
-                @apply font-bold;}
-
-        input, textarea {
-            @apply font-lato;
-            @apply leading-tight;
-        }
+    .how-i-work {
+      h4 { @include subtitle; }
+      p {
+        @include copy;
+        @apply mt-auto;
+      }
     }
-}
-/* ------------------------------- */
+  }
 
- /* CARDS */
- /* ------------------------------- */ 
-.card {
+  /*-------------------------------------------------------------*/
+  /* CONTACT FORM SECTION                                        */
+  /*-------------------------------------------------------------*/
+  .contact-form {
+    .form-title {
+      @apply text-center mx-auto font-playfair font-semibold text-xl;
 
-.skill-description, .project-description {@include copy;}
-
-.project-title {
-    @apply text-left;
-    @apply mr-auto;
-    @apply text-2xl;
-
-    @apply font-semibold;
-    @apply font-barlow;
-    @apply mt-0;
-    
-}
-
-.skill-name {
-    @apply text-left;
-    @apply mr-auto;
-    @apply text-xl;
-    @apply font-semibold;
-    @apply font-barlow;
-    @apply mt-0;
-    
-}
-
-  .project-client-name { 
-    @include project-client-name();
-    
+      @include screen(md) {
+        @apply text-3xl;
+      }
+      @include screen(lg) {
+        @apply text-5xl;
+      }
     }
-}
 
-/* ------------------------------- */
+    label, 
+    .form-help {
+      @apply font-lato;
+    }
+    
+    .form-help {
+      @apply text-sm;
+    }
 
- /* TAGS */
- /* ------------------------------- */  
+    input, 
+    textarea {
+      @apply mt-[24px] font-lato leading-tight;
+    }
+  }
 
- .tag-block li {
-    @apply font-semibold;
-    @apply font-lato;
-    @apply text-sm;
-    text-transform:capitalize;
- }
+  /*-------------------------------------------------------------*/
+  /* CARDS                                                       */
+  /*-------------------------------------------------------------*/
+  .card {
+    .overline-text {
+      h2, h3, h4, a { @apply mt-0; }
+    } 
 
-/* ------------------------------- */  
+    .skill-description, 
+    .project-description {
+      @include copy;
+    }
 
-/* BTNS */
- /* ------------------------------- */  
-.btn {
-    @apply inline-flex;
-    @apply border;
-    @apply font-bold;
-    @apply py-2; 
-    @apply px-4; 
-    @apply rounded;
-    @apply shadow;
-    @apply font-lato;
-    @apply transition;
-}
+    .skill-name, 
+    .project-title {
+      @apply font-playfair text-2xl font-bold mt-0;
+    }
 
-.btn.filled {
- @apply border-transparent;
-}
+    .project-client-name, 
+    a { 
+      @apply font-lato uppercase tracking-widest;
+    }
 
-.btn.ghost {
-    @apply border;
-    @apply border-b-4;
-}
+    .project-client-name {
+      @include vr(textxs);
+    }   
 
-.btn.primary, .btn.secondary {
+    a {
+      padding-bottom: 4px;
+    }
+  }
+
+  /*-------------------------------------------------------------*/
+  /* TAGS                                                        */
+  /*-------------------------------------------------------------*/
+  .tag-block li {
+    @apply font-semibold font-lato text-sm;
+    text-transform: capitalize;
+  }
+
+  /*-------------------------------------------------------------*/
+  /* BUTTONS                                                     */
+  /*-------------------------------------------------------------*/
+  .btn {
+    @apply inline-flex border py-2 px-4 font-lato uppercase tracking-widest gap-x-2 items-center transition-all duration-300 ease-in-out;
+    border-radius: 9999px;
+
     &.filled {
-        @apply border-b-4;
+      @apply border-transparent;
     }
+
+    &.ghost {
+      @apply border border-b-4;
+    }
+
+    &.primary, 
+    &.secondary {
+      &.filled {
+        @apply border-b-4;
+      }
+
+      &:hover, 
+      &:active {
+        @apply shadow-xl scale-[1.01]; 
+      }
+    }
+  }
+
+  /*-------------------------------------------------------------*/
+  /* NAVIGATION & FOOTER                                         */
+  /*-------------------------------------------------------------*/
+  .copyright-footer {
+    small { @include vr(textxs); }
+    a p {
+      @apply text-center font-lato;
+    }
+  }
+
+  /*-------------------------------------------------------------*/
+  /* CASE STUDIES                                                */
+  /*-------------------------------------------------------------*/
+  
+    .project-summary, .project-closing{
+    
+        h3 {
+    @apply font-lato uppercase tracking-widest text-center text-xs;
+
+    @include screen(lg) {
+      @apply text-left;
+    }
+  }
+}
+
+.project-summary{
+    p {@apply mt-[24px]}
+}
+
+.project-closing{
+  p {@apply mt-0;}
 }
 
 
-/* ------------------------------- */
+.case-study .prose, .project-summary {
+   ul {@apply list-disc;
+           @apply mb-[24px];}
 
-  
- /* NAVIGATION*/
- /* ------------------------------- */  
+        ul li, p { @include copy; }
+}
 
- .copyright-footer {
-    small {@include vr(textxs);}
-    a p {
-        @apply text-center;
-        @apply font-lato;
-    }
- }
-
-   /* ------------------------------- */
-
- /* CASE STUDIES */
-/* ------------------------------- */
-.case-study {
+  .case-study {
     .prose {
-        @apply mx-auto;
-        @apply max-w-[65ch];
+      @apply mx-auto max-w-[65ch];
+
+        p {@apply mt-[24px];}
+        h3 {@include sub-heading();}
+   
     }
 
-    h3 {@include sub-heading();}
-    p {@include copy;}
-    
-    ul {@apply list-disc;
-        li {@include copy;}
-    }
-
-    .card.project-image{
-        figcaption {@include copy;
-                    @apply mt-0;
-                    @apply italic;}
+    .card.project-image {
+      figcaption {
+        @include copy;
+        @apply mt-0 italic;
+      }
     }
 
     blockquote {
-        @include vr(text2xl);
-        @apply font-black;
-        @apply italic;
-        @apply font-playfair;
-        @apply text-transparent;
-        @apply bg-clip-text;
-        @apply overflow-visible;
-        @apply px-0.5;
-        @apply relative;
-        quotes: "\201C""\201D""\2018""\2019";
-        @apply flex;
-        @apply flex-row;
-        @apply gap-2;
+      @include vr(text2xl);
+      @apply font-black italic font-playfair text-transparent bg-clip-text overflow-visible px-0.5 relative flex flex-row gap-2;
+      quotes: "\201C""\201D""\2018""\2019";
 
-        @include screen(md){
-            @include vr(text3xl);
+      @include screen(md) {
+        @include vr(text3xl);
+      }
+      @include screen(lg) {
+        @include vr(text4xl);
+      }
+
+      &::before, 
+      &::after {
+        @apply block font-playfair text-7xl;
+        
+        @include screen(md) {
+          @apply absolute text-8xl;
         }
-
-        @include screen(lg){
-            @include vr(text4xl);
+        @include screen(lg) {
+          @apply text-9xl;
         }
+      }
 
-        &::before, &::after {
-            @apply block;
-            @apply font-playfair;
-            @apply text-7xl;
-            
-            @include screen(md){
-            @apply absolute;
-            @apply text-8xl;
-            }
-
-            @include screen(lg){
-            @apply text-9xl;
-            }
+      &::before {
+        content: open-quote;
+        @apply text-left;
+        @include screen(md) {
+          top: -0.25em;
+          left: -0.6em;
         }
+      }
 
-        &::before{
-            content:open-quote;
-            @apply text-left;
-            @include screen(md){
-            top:-0.25em;
-            left: -0.6em;
-            }
+      &::after {
+        content: close-quote;
+        @apply text-right;
+        @include screen(md) {
+          bottom: -0.25em;
+          right: -0.45em;
         }
-
-        &::after{
-            content:close-quote;
-            @apply text-right;
-            @include screen(md){
-            bottom:-0.25em;
-            right: -0.45em;
-            }
-        }
-
+      }
     }
+  }
 }
 
-
-/* ------------------------------- */
-
-
-}
-
-.skills-section .intro p, .prose, .site-header .internal-links {
-
-    a {
-        display: inline-block;
-        text-decoration: none;
-        @apply relative;
-        @apply font-semibold;
+/*-------------------------------------------------------------*/
+/* GLOBAL EXTRA STYLES                                         */
+/*-------------------------------------------------------------*/
+.skills-section .intro p, 
+.prose, 
+.site-header .internal-links {
+  a {
+    display: inline-block;
+    text-decoration: none;
+    @apply relative font-semibold;
 
     &::after {
-        content: "";
-        display: block;
-        position: absolute;
-        width: 100%;
-    
-        /* Adjust height and bottom values to work with selected font */
-        height: 0.2em;
-        bottom: -0.2em;
-        @apply transition-all;
+      content: "";
+      display: block;
+      position: absolute;
+      width: 100%;
+      height: 0.2em;
+      bottom: -0.2em;
+      @apply transition-all;
     }
+  }
+
+  a:hover::after {
+    height: 0.2em;
+    bottom: -0.3em;
+  }
 }
 
-    a:hover::after {
-        /* Adjust height and bottom values to work with selected font */
-        height: 0.2em;
-        bottom: -0.3em;
-    }
+.copyright-footer {
+  small {
+    text-align: left;
+  }
 }

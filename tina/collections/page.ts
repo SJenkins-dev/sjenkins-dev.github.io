@@ -13,6 +13,7 @@ export const PageCollection: Collection = {
   fields: [
     {
       name: "seoTitle",
+      label: 'Page Title',
       type: "string",
       required: true
     },
@@ -24,21 +25,31 @@ export const PageCollection: Collection = {
         {
         name: 'heroBlock',
         label: 'Hero Block',
-        fields: [{
-          name: 'message',
-          type: 'rich-text',
+        fields: [
+          {
+          name: 'overline',
+          label: 'Overline',
+          type: 'string',
           },
           {
-          name: 'links',
-          label: "Links",
-          type: 'object',
-          list: true,
-          fields: [
-            {type: 'string', name: 'link', label: 'Link Location'},
-            {type: 'string', name: 'label', label: 'Link Text'},
-            {type: 'string', name: 'style', label: 'Link Style', options: ['simple', 'button']},
-          ],
-          }],
+          name: 'heading',
+          label: 'Heading',
+          type: 'string',
+          },
+          {
+          name: 'lede',
+          label: 'Lede',
+          type: 'string',
+          },
+        ],
+        },
+        {
+          name: 'featuredWorkBlock',
+          label: 'Featured Work Block',
+          fields: [{
+            name: 'content',
+            type: 'rich-text',
+            }]
         },
         {
           name: 'textBlock',
@@ -49,24 +60,77 @@ export const PageCollection: Collection = {
             }]
         },
         {
-          name: 'skillsBlock',
-          label: 'Skills Block',
-          fields: [{
-            name: 'intro',
-            type: 'rich-text',
-            label: 'Intro'
+          name: 'aboutBlock',
+          label: 'About Block',
+          fields: [
+             {
+          name: 'intro_block',
+          label: 'Intro Section',
+          type:'object',
+          list:false,
+          fields: [ {
+            name: 'intro_heading',
+            type: 'string',
+            label: 'Intro Heading'
             },
             {
+            name: 'intro_copy',
+            type: 'rich-text',
+            label: 'Intro Text'
+            },
+            {
+          name: 'links',
+          label: "Links",
+          type: 'object',
+          list: true,
+          fields: [
+            {type: 'string', name: 'link', label: 'Link Location'},
+            {type: 'string', name: 'label', label: 'Link Text'},
+            {type: 'string', name: 'style', label: 'Link Style', options: ['primary', 'secondary']},
+          ],
+          },
+            {
+            name: 'workflow_heading',
+            type: 'string',
+            label: 'Workflow Heading'
+            },
+            {
+            name: 'workflow_steps',
+            type: 'object',
+            label: 'Workflow Steps',
+            list: true,
+            fields: [
+              {type: 'string', name:'icon', label: 'Icon'},
+              {type: 'string', name: 'heading', label: 'Heading'},
+              {type: 'string', name: 'description', label: 'Description'},
+            ]
+            },
+          ]
+        },
+        {name: 'skills_block',
+          label: 'Skills Section',
+          type:'object',
+          list:false,
+          fields: [
+            {
+            name: 'skillset_heading',
+            type: 'string',
+            label: 'Skillset Heading'
+            },
+             {
               name: 'skillcards',
               label: "Skills",
               type: 'object',
               list: true,
               fields: [
-                {type: 'string', name: 'name', label: 'Skill Name'},
+                {type: 'string', name: 'heading', label: 'Card Heading'},
+                {type: 'string', name: 'skill_name', label: 'Skill Name'},
                 {type: 'string', name: 'description', label: 'Skill Description'},
                 {type: 'string', name: 'tags', label: 'Software', list: true, ui: {component: 'tags'}, required: false},
               ],
               }
+            ]
+          }
           ]
         },
       ],

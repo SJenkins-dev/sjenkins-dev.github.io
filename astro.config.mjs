@@ -22,6 +22,12 @@ export default defineConfig({
          progress: true,
          })],
       vite: { 
+        optimizeDeps:{
+          include: ['slate', 'slate-hyperscript', 'slate-react', 'slate-history']
+        },
+        resolve: {
+          dedupe: ['slate', 'slate-react']
+        },
         plugins: [tailwindcss()],  
     }
 });

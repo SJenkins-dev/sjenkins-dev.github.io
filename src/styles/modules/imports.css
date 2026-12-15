@@ -1,7 +1,8 @@
 @charset "UTF-8";
 @layer base {
-  /* DEFAULTS
-  /* ------------------------------- */
+  /*-------------------------------------------------------------*/
+  /* DEFAULTS                                                    */
+  /*-------------------------------------------------------------*/
   html, body {
     height: -webkit-fill-available;
   }
@@ -32,64 +33,42 @@
     margin-top: auto;
   }
   .site-wrapper {
-    @apply flex;
-    @apply flex-col;
-    @apply px-8;
-    @apply relative;
-    @apply container;
-    @apply mx-auto;
+    @apply flex flex-col px-[32px] relative container mx-auto;
   }
   @media screen and (width >= 48rem) {
     .site-wrapper {
       @apply px-4;
     }
   }
-  section {
+  section.hero-section {
+    @apply pt-32 pb-48;
+  }
+  section.about-section, section.contact-form {
     @apply py-32;
+  }
+  section.about-section {
+    @apply py-32;
+  }
+  section.featured-work-section, section.case-study, section.portfolio {
+    @apply mt-[-164px];
+  }
+  section.case-study, section.portfolio {
+    @apply pb-48;
   }
   .swup-progress-bar {
     height: 16px;
-    @apply bg-matcha-400;
   }
-  /* ------------------------------- */
-  /* SKIP TO CONTENT LINK
-  /* ------------------------------- */
-  /* ------------------------------- */
-  /* HERO SECTION
-  /* ------------------------------- */
-  .hero-section, .hero-section.portfolio {
-    @apply flex;
-    @apply flex-col;
-    @apply items-stretch;
+  /*-------------------------------------------------------------*/
+  /* HERO SECTION & CONTACT BASE                                 */
+  /*-------------------------------------------------------------*/
+  .hero-section,
+  .contact-form {
+    @apply flex flex-col items-stretch relative min-h-[561px];
+  }
+  .hero-section {
     clip-path: url(#paintstroke);
-    @apply relative;
-    @apply min-h-[561px];
   }
-  .hero-section .site-wrapper, .hero-section.portfolio .site-wrapper {
-    @apply grow;
-    @apply justify-center;
-  }
-  .hero-section .message, .hero-section .cta-row, .hero-section .hero-content h2, .hero-section .hero-content p, .hero-section.portfolio .message, .hero-section.portfolio .cta-row, .hero-section.portfolio .hero-content h2, .hero-section.portfolio .hero-content p {
-    @apply mx-auto;
-  }
-  .hero-section .cta-row, .hero-section.portfolio .cta-row {
-    @apply flex;
-    @apply flex-col;
-    @apply gap-4;
-    @apply mt-[1.2000em];
-  }
-  @media screen and (width >= 48rem) {
-    .hero-section .cta-row, .hero-section.portfolio .cta-row {
-      @apply flex-row;
-    }
-  }
-  @media screen and (width >= 64rem) {
-    .hero-section .cta-row, .hero-section.portfolio .cta-row {
-      @apply flex-row;
-      @apply mt-[1.2000em];
-    }
-  }
-  .hero-section svg, .hero-section.portfolio svg {
+  .hero-section svg {
     position: absolute;
     z-index: -9999999;
     top: 0;
@@ -97,165 +76,219 @@
     bottom: 0;
     right: 0;
   }
-  /* PORTFOLIO HERO
-  /* ------------------------------- */
-  .hero-section.portfolio .site-wrapper {
-    @apply flex-col;
-    @apply gap-4;
+  .hero-section .site-wrapper {
+    @apply grow justify-center flex flex-col;
+  }
+  .hero-section .site-wrapper .hero-title {
+    @apply flex justify-center;
+  }
+  .hero-section .site-wrapper .overline-text,
+  .hero-section .site-wrapper .hero-lede {
+    @apply grow flex justify-center;
+  }
+  .hero-section .project-meta,
+  .hero-section .project-header {
+    @apply flex flex-col items-stretch gap-y-[24px];
   }
   @media screen and (width >= 64rem) {
-    .hero-section.portfolio .site-wrapper {
-      @apply flex-row;
-      @apply items-stretch;
-      @apply justify-center;
-      @apply gap-16;
+    .hero-section .project-meta,
+    .hero-section .project-header {
+      @apply flex-row gap-x-16;
     }
   }
-  .hero-section.portfolio .hero-image, .hero-section.portfolio .project-details {
+  .hero-section .project-header .hero-image,
+  .hero-section .project-header .project-details {
     @apply basis-full;
   }
-  @media screen and (width >= 48rem) {
-    .hero-section.portfolio .hero-image, .hero-section.portfolio .project-details {
+  @media screen and (width >= 64rem) {
+    .hero-section .project-header .hero-image,
+    .hero-section .project-header .project-details {
       @apply basis-1/2;
     }
   }
-  .hero-section.portfolio .hero-image img {
-    @apply my-auto;
-    @apply block;
+  .hero-section .project-header .hero-image {
+    @apply order-first;
   }
-  .hero-section.portfolio .project-details, .hero-section.portfolio .hero-image {
-    @apply flex;
-    @apply flex-col;
-    @apply justify-center;
+  @media screen and (width >= 64rem) {
+    .hero-section .project-header .hero-image {
+      @apply order-last;
+    }
   }
-  .hero-section.portfolio .project-details .card, .hero-section.portfolio .hero-image .card {
-    @apply h-auto;
+  .hero-section .project-header .hero-image img {
+    @apply my-auto block;
   }
-  .hero-section.portfolio .project-details .card figure, .hero-section.portfolio .hero-image .card figure {
-    @apply p-0;
-    @apply block;
-    @apply h-auto;
+  .hero-section .project-meta {
+    @apply mt-[24px];
   }
-  .hero-section.portfolio .project-details .tag-block li, .hero-section.portfolio .hero-image .tag-block li {
-    filter: drop-shadow(0 10px 20px -12px rgba(16, 24, 40, 0.1));
-  }
-  .hero-section.portfolio .project-details .project-deliverables, .hero-section.portfolio .project-details .project-timeframe, .hero-section.portfolio .hero-image .project-deliverables, .hero-section.portfolio .hero-image .project-timeframe {
-    @apply flex;
-    @apply flex-row;
-    @apply gap-2;
-    @apply flex-wrap;
-  }
-  .hero-section.portfolio .project-details .project-deliverables .project-deliverables-content, .hero-section.portfolio .project-details .project-deliverables .project-timeframe-content, .hero-section.portfolio .project-details .project-timeframe .project-deliverables-content, .hero-section.portfolio .project-details .project-timeframe .project-timeframe-content, .hero-section.portfolio .hero-image .project-deliverables .project-deliverables-content, .hero-section.portfolio .hero-image .project-deliverables .project-timeframe-content, .hero-section.portfolio .hero-image .project-timeframe .project-deliverables-content, .hero-section.portfolio .hero-image .project-timeframe .project-timeframe-content {
-    @apply grow;
-  }
-  .hero-section.portfolio .project-details .tag-block, .hero-section.portfolio .hero-image .tag-block {
-    @apply mt-[1.5em];
-  }
-  /* ------------------------------- */
-  /* CONTACT FORM
-  /* ------------------------------- */
-  .contact-form .back-to-top .site-wrapper {
-    @apply flex-row;
-    @apply justify-center;
-    @apply items-center;
-  }
-  .contact-form .back-to-top .site-wrapper .btn {
-    @apply w-auto;
-  }
-  .contact-form .card {
-    @apply p-8;
-    @apply mt-[1.5em];
+  .hero-section .project-meta .meta-col {
+    @apply basis-full items-center mb-[24px];
   }
   @media screen and (width >= 48rem) {
-    .contact-form .card {
-      @apply max-w-[90ch];
-      @apply mx-auto;
+    .hero-section .project-meta .meta-col {
+      @apply basis-1/3;
     }
   }
-  .contact-form .contact-form-grid {
-    @apply flex;
-    @apply flex-col;
+  .hero-section .project-meta .meta-col.project-contributions .tag-block {
+    @apply justify-center;
   }
   @media screen and (width >= 64rem) {
-    .contact-form .contact-form-grid {
+    .hero-section .project-meta .meta-col.project-contributions .tag-block {
+      @apply justify-start;
+    }
+  }
+  .hero-section .hero-content {
+    @apply flex-col gap-4;
+  }
+  @media screen and (width >= 64rem) {
+    .hero-section .hero-content {
+      @apply flex-row items-stretch justify-center gap-16;
+    }
+  }
+  .hero-section .project-details,
+  .hero-section .hero-image {
+    @apply flex flex-col justify-center;
+  }
+  .hero-section .project-details .card,
+  .hero-section .hero-image .card {
+    @apply h-auto;
+  }
+  .hero-section .project-details .card figure,
+  .hero-section .hero-image .card figure {
+    @apply p-0 block h-auto;
+  }
+  .hero-section .message,
+  .hero-section .cta-row,
+  .hero-section .hero-content h2,
+  .hero-section .hero-content p {
+    @apply mx-auto;
+  }
+  .hero-section .cta-row {
+    @apply flex flex-col gap-4 mt-[1.2000em];
+  }
+  @media screen and (width >= 48rem) {
+    .hero-section .cta-row {
       @apply flex-row;
-      @apply flex-wrap;
-      @apply justify-between;
-      @apply gap-4;
     }
-  }
-  .contact-form .contact-form-grid .form-grid {
-    @apply flex;
-    @apply flex-col;
-  }
-  .contact-form .contact-form-grid .form-grid label {
-    @apply block;
-    @apply mb-2;
-  }
-  .contact-form .contact-form-grid .form-grid input, .contact-form .contact-form-grid .form-grid textarea {
-    @apply appearance-none;
-    @apply block;
-    @apply w-full;
-    @apply rounded;
-    @apply py-3;
-    @apply px-4;
-    @apply mb-3;
-    @apply border;
-  }
-  .contact-form .contact-form-grid .form-grid input:focus, .contact-form .contact-form-grid .form-grid textarea:focus {
-    @apply border;
-    @apply outline-none;
-  }
-  .contact-form .contact-form-grid .form-grid.name, .contact-form .contact-form-grid .form-grid.email {
-    @apply w-full;
   }
   @media screen and (width >= 64rem) {
-    .contact-form .contact-form-grid .form-grid.name, .contact-form .contact-form-grid .form-grid.email {
-      @apply w-[49%];
+    .hero-section .cta-row {
+      @apply flex-row mt-[1.2000em];
     }
   }
-  .contact-form .contact-form-grid .form-grid.message {
-    @apply w-full;
+  /*-------------------------------------------------------------*/
+  /* ABOUT PAGE                                                  */
+  /*-------------------------------------------------------------*/
+  .about-section .site-wrapper {
+    @apply flex flex-col gap-4 items-stretch;
   }
-  /* ------------------------------- */
-  /* CARDS
-  /* ------------------------------- */
-  .card, .card .content {
-    @apply flex;
-    @apply flex-col;
-    @apply items-stretch;
+  .about-section .row {
+    @apply flex flex-col gap-x-[32px];
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .row {
+      @apply flex-row;
+    }
+  }
+  .about-section .intro-column,
+  .about-section .how-i-work {
+    @apply basis-full;
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .intro-column {
+      @apply basis-3/5;
+    }
+  }
+  .about-section .intro-column .cta-row {
+    @apply mt-[24px] flex flex-row flex-wrap gap-x-4 gap-y-4;
+  }
+  .about-section .how-i-work .workflow-steps li {
+    @apply mt-[24px] relative pl-[68px];
+  }
+  .about-section .how-i-work .workflow-steps .bullet {
+    @apply block overflow-hidden absolute;
+    top: 0;
+    left: 0;
+    width: 52px;
+    height: 52px;
+    background: var(--accent-pale);
+    border-radius: 99999px;
+  }
+  .about-section .how-i-work .workflow-steps .bullet .fa-li {
+    @apply absolute;
+    text-align: left !important;
+    top: 0;
+    left: 0;
+    transform: translate(50%, 50%);
+    inset-inline-start: 0 !important;
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .how-i-work {
+      @apply basis-2/5;
+    }
+  }
+  .about-section .skillset-heading {
+    @apply basis-full basis-[100%];
+  }
+  /*-------------------------------------------------------------*/
+  /* CONTACT FORM                                                */
+  /*-------------------------------------------------------------*/
+  .contact-form .contact-form-grid {
+    @apply mt-[24px] max-w-[568px] ml-auto mr-auto gap-y-[24px];
+    width: 100%;
+  }
+  .contact-form label {
+    @apply block;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    @apply appearance-none block w-full rounded py-3 px-4 mb-3 border;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    @apply border outline-none;
+  }
+  .contact-form .contact-form-grid .row {
+    @apply grid;
+    @apply grid-cols-1;
+  }
+  @media screen and (width >= 64rem) {
+    .contact-form .contact-form-grid .row {
+      @apply grid-cols-2 gap-x-16;
+    }
+  }
+  .contact-form .message {
+    @apply col-span-full;
+  }
+  .contact-form .form-help {
+    @apply flex gap-x-2 items-center;
+  }
+  /*-------------------------------------------------------------*/
+  /* CARDS                                                       */
+  /*-------------------------------------------------------------*/
+  .card,
+  .card .content {
+    @apply flex flex-col items-stretch;
   }
   .card {
-    @apply relative;
-    @apply overflow-hidden;
-    @apply rounded-xl;
-    box-shadow: 0 10px 20px -12px rgba(16, 24, 40, 0.1);
-    @apply border-1;
+    @apply relative overflow-hidden rounded-xl h-full border-1 flex flex-col transition-all duration-300 ease-in-out;
+  }
+  .card:has(a:hover) {
+    @apply -translate-y-1.5 shadow-xl scale-[1.01];
+  }
+  .card:has(a:hover) figure img {
+    @apply scale-105;
   }
   .card figure {
-    @apply w-[100%];
-    @apply pb-[100%];
-    @apply relative;
-    @apply h-0;
+    @apply w-[100%] relative aspect-[4/3];
   }
-  .card figure picture, .card figure picture img {
-    @apply h-full;
-    @apply w-full;
-  }
-  .card figure picture {
-    @apply absolute;
-    @apply top-0;
-    @apply left-0;
-    @apply bottom-0;
-    @apply right-0;
-  }
-  .card figure picture img {
-    @apply object-cover;
+  .card figure img {
+    @apply h-full w-full object-cover transition-transform duration-500;
   }
   .card .content {
-    @apply px-8;
-    @apply py-8;
-    @apply grow;
+    @apply px-8 py-8 grow flex flex-col;
+  }
+  .card .content .expanding-content {
+    @apply grow flex flex-col;
   }
   .card .content:last-child {
     @apply mt-auto;
@@ -264,40 +297,42 @@
     @apply mb-[0.75rem];
   }
   .card .content > * + * {
-    @apply mt-[0.75rem];
+    @apply mt-[24px];
   }
   .card .tag-block {
     @apply mt-[1.5em];
   }
-  /* ------------------------------- */
-  /* TAGS
-  /* ------------------------------- */
+  /*-------------------------------------------------------------*/
+  /* TAGS                                                        */
+  /*-------------------------------------------------------------*/
   .tag-block {
-    @apply flex;
-    @apply gap-4;
-    @apply flex-row;
-    @apply flex-wrap;
+    @apply flex gap-4 flex-row flex-wrap;
   }
   .tag-block li {
-    @apply py-2;
-    @apply px-4;
-    @apply border;
-    @apply rounded;
+    @apply py-2 px-4 border rounded;
   }
-  /* ------------------------------- */
-  /* PORTFOLIO AND ABOUT PAGE CARD LISTS
-  /* ------------------------------- */
-  .portfolio-list, .skills-list {
-    @apply flex;
-    @apply flex-col;
-    @apply gap-4;
+  /*-------------------------------------------------------------*/
+  /* PORTFOLIO AND ABOUT PAGE CARD LISTS                         */
+  /*-------------------------------------------------------------*/
+  .skills-list,
+  .portfolio-list {
+    @apply grid grid-cols-1 mt-[1.5000em] gap-x-[32px] gap-y-[24px];
   }
   @media screen and (width >= 40rem) {
-    .portfolio-list, .skills-list {
-      @apply flex-row;
-      @apply flex-wrap;
-      @apply justify-start;
+    .skills-list,
+    .portfolio-list {
+      @apply grid-cols-2;
     }
+  }
+  @media screen and (width >= 64rem) {
+    .skills-list,
+    .portfolio-list {
+      @apply grid-cols-4;
+    }
+  }
+  .skills-list .card,
+  .portfolio-list .card {
+    min-width: 0;
   }
   .portfolio-list .card a::after {
     content: "";
@@ -310,52 +345,33 @@
   .portfolio-list .card a:focus {
     outline: none;
   }
-  @media screen and (width >= 40rem) {
-    .portfolio-list .card {
-      @apply basis-[48%];
-    }
+  .more-work {
+    @apply mt-[24px] text-center;
+  }
+  .more-work .btn {
+    @apply ml-auto mr-auto;
+  }
+  /*-------------------------------------------------------------*/
+  /* PROJECT CASE STUDY                                          */
+  /*-------------------------------------------------------------*/
+  .project-summary, .project-closing {
+    @apply mb-[24px] ml-auto mr-auto max-w-[1166px];
+    width: 100%;
+  }
+  .project-summary .card, .project-closing .card {
+    @apply shadow-xs;
+  }
+  .project-summary .row, .project-closing .row {
+    @apply grid grid-cols-1 gap-x-[32px] gap-y-[24px];
   }
   @media screen and (width >= 64rem) {
-    .portfolio-list .card {
-      @apply basis-[32%];
+    .project-summary .row, .project-closing .row {
+      @apply grid-cols-2;
     }
   }
-  @media screen and (width >= 96rem) {
-    .portfolio-list .card {
-      @apply basis-[24%];
-    }
+  .project-closing {
+    @apply mt-[24px];
   }
-  /* ------------------------------- */
-  /* ABOUT PAGE
-  /* ------------------------------- */
-  section.skills-section .site-wrapper {
-    @apply flex;
-    @apply flex-col;
-    @apply gap-4;
-  }
-  @media screen and (width >= 64rem) {
-    section.skills-section .site-wrapper {
-      @apply flex-row;
-      @apply items-stretch;
-    }
-  }
-  section.skills-section .intro, section.skills-section .skills-column {
-    @apply basis-full;
-  }
-  @media screen and (width >= 64rem) {
-    section.skills-section .intro, section.skills-section .skills-column {
-      @apply basis-1/2;
-    }
-  }
-  section.skills-section .skills-list {
-    @apply mt-[1.5000em];
-  }
-  @media screen and (width >= 40rem) {
-    section.skills-section .skills-list .card {
-      @apply basis-[48%];
-    }
-  }
-  /* ------------------------------- */
   .case-study {
     @apply relative;
   }
@@ -363,385 +379,327 @@
     @apply mx-auto;
   }
   .case-study .card.project-image {
-    @apply mt-[1.5em];
+    @apply mt-[1.5em] mb-[24px] shadow-xs;
   }
   @media screen and (width >= 64rem) {
     .case-study .card.project-image {
       @apply mx-[-10em];
     }
   }
-  .theme-switcher .switch {
-    filter: drop-shadow(0 10px 20px -12px rgba(16, 24, 40, 0.1));
-  }
-  .logoSVG {
-    filter: drop-shadow(0 10px 20px -12px rgba(16, 24, 40, 0.1));
-  }
 }
 @layer base {
-  /* HERO SECTIONS */
-  /* ------------------------------- */
-  .hero-section .hero-content, .hero-section.portfolio .hero-content {
+  /*-------------------------------------------------------------*/
+  /* MIXINS: Vertical Rhythm & Typography                        */
+  /*-------------------------------------------------------------*/
+  /*-------------------------------------------------------------*/
+  /* GLOBAL BASE STYLES                                          */
+  /*-------------------------------------------------------------*/
+  a {
+    text-decoration: none;
+    @apply inline-flex items-center gap-x-2;
+  }
+  /*-------------------------------------------------------------*/
+  /* HERO SECTIONS                                               */
+  /*-------------------------------------------------------------*/
+  .hero-section {
     @apply text-center;
   }
-  .hero-section .hero-title, .hero-section .project-title, .hero-section.portfolio .hero-title, .hero-section.portfolio .project-title {
-    @apply max-w-[35ch];
-    @apply font-barlow;
-    @apply font-semibold;
-    @apply text-4xl;
-    @apply mt-[0.6667em];
-    @apply mb-0;
+  .hero-section .hero-title h2,
+  .hero-section .project-title h2 {
+    @apply max-w-[45ch] font-playfair font-semibold;
+    @apply text-4xl mt-[0.6667em] mb-0;
   }
-  @media screen and (width >= 64rem) {
-    .hero-section .hero-title, .hero-section .project-title, .hero-section.portfolio .hero-title, .hero-section.portfolio .project-title {
-      @apply text-5xl;
-      @apply mt-[0.5000em];
-      @apply mb-0;
+  @media screen and (width >= 48rem) {
+    .hero-section .hero-title h2,
+    .hero-section .project-title h2 {
+      @apply text-6xl mt-[0.4000em] mb-0;
     }
   }
-  .hero-section .hero-title strong, .hero-section .project-title strong, .hero-section.portfolio .hero-title strong, .hero-section.portfolio .project-title strong {
-    @apply font-playfair;
-    @apply italic;
-    @apply text-transparent;
-    @apply bg-clip-text;
-    @apply overflow-visible;
-    @apply px-0.5;
-    @apply font-black;
+  @media screen and (width >= 64rem) {
+    .hero-section .hero-title h2,
+    .hero-section .project-title h2 {
+      @apply text-8xl mt-[0.4em] mb-0;
+    }
   }
-  .hero-section .hero-lede, .hero-section .project-description, .hero-section.portfolio .hero-lede, .hero-section.portfolio .project-description {
-    @apply text-xl;
-    @apply mt-[1.2000em];
-    @apply mb-0;
+  .hero-section .hero-title h2 {
+    @apply text-center max-w-[22ch];
+  }
+  .hero-section .hero-lede p,
+  .hero-section .project-description p {
+    @apply text-base mt-[1.5000em] mb-0;
     @apply font-lato;
+    @apply text-lg mt-[1.3333em] mb-0;
   }
   @media screen and (width >= 64rem) {
-    .hero-section .hero-lede, .hero-section .project-description, .hero-section.portfolio .hero-lede, .hero-section.portfolio .project-description {
-      @apply text-2xl;
-      @apply mt-[1.0000em];
-      @apply mb-0;
+    .hero-section .hero-lede p,
+    .hero-section .project-description p {
+      @apply text-2xl mt-[1.0000em] mb-0;
       @apply max-w-[45ch];
     }
   }
-  .hero-section .cta-row, .hero-section.portfolio .cta-row {
-    @apply text-xl;
-    @apply mt-[1.2000em];
-    @apply mb-0;
-  }
-  .hero-section .cta-row .btn, .hero-section.portfolio .cta-row .btn {
-    @apply text-xl;
-    @apply mt-0;
-  }
-  .hero-section .project-client-name, .hero-section .project-client-name a, .hero-section.portfolio .project-client-name, .hero-section.portfolio .project-client-name a {
-    @apply text-sm;
-    @apply mt-[1.7143em];
-    @apply mb-0;
-    @apply uppercase;
-    @apply tracking-wide;
-    @apply font-bold;
-    @apply font-lato;
-  }
-  .hero-section .project-deliverables, .hero-section .project-timeframe, .hero-section.portfolio .project-deliverables, .hero-section.portfolio .project-timeframe {
-    @apply text-base;
-    @apply mt-[1.5000em];
-    @apply mb-0;
-    @apply font-lato;
-    @apply font-lato;
+  .hero-section .meta-col {
+    @apply text-center;
   }
   @media screen and (width >= 64rem) {
-    .hero-section .project-deliverables, .hero-section .project-timeframe, .hero-section.portfolio .project-deliverables, .hero-section.portfolio .project-timeframe {
-      @apply text-lg;
-      @apply mt-[1.3333em];
-      @apply mb-0;
+    .hero-section .meta-col {
+      @apply text-left;
     }
   }
-  .hero-section .project-deliverables strong, .hero-section .project-timeframe strong, .hero-section.portfolio .project-deliverables strong, .hero-section.portfolio .project-timeframe strong {
-    @apply font-bold;
+  .hero-section .meta-col h3 {
+    @apply mb-[24px];
   }
-  .hero-section.portfolio .project-title {
-    @apply mt-0;
+  .hero-section .overline-text p,
+  .hero-section .client p,
+  .hero-section .meta-col h3 {
+    @apply font-lato uppercase tracking-widest text-center text-xs;
   }
-  /* ------------------------------- */
-  /* SKILLS SECTION */
-  /* ------------------------------- */
-  .skills-section h3 {
-    @apply font-barlow;
-    @apply font-semibold;
-    @apply text-2xl;
-    @apply mt-[1.0000em];
-    @apply mb-0;
+  @media screen and (width >= 64rem) {
+    .hero-section .meta-col h3,
+    .hero-section .client p,
+    .hero-section .project-title h2,
+    .hero-section .project-description p {
+      @apply text-left;
+    }
+  }
+  /*-------------------------------------------------------------*/
+  /* SKILLS SECTION                                              */
+  /*-------------------------------------------------------------*/
+  .about-section .overline-text h2, .about-section .overline-text h3, .about-section .overline-text h4 {
+    @apply font-lato uppercase tracking-widest text-xs;
+    border: 0 !important;
+  }
+  .about-section .intro-copy p {
+    @apply text-base mt-[1.5000em] mb-0;
+    @apply font-lato;
+    @apply mt-auto;
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .intro-copy p {
+      @apply text-base mt-[1.5000em] mb-0;
+    }
+  }
+  .about-section .intro-copy p:first-of-type {
+    @apply text-base mt-[1.5000em] mb-0;
+    @apply font-lato;
+    @apply text-lg mt-[1.3333em] mb-0;
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .intro-copy p:first-of-type {
+      @apply text-2xl mt-[1.0000em] mb-0;
+      @apply max-w-[45ch];
+    }
+  }
+  .about-section .intro-copy h2 {
+    @apply font-lato uppercase tracking-widest text-xs;
+    border: 0 !important;
+  }
+  .about-section .intro-copy h3 {
+    @apply font-playfair font-semibold;
+    @apply text-xl mt-[1.2000em] mb-0;
   }
   @media screen and (width >= 40rem) {
-    .skills-section h3 {
-      @apply text-2xl;
-      @apply mt-[1.0000em];
-      @apply mb-0;
+    .about-section .intro-copy h3 {
+      @apply text-4xl mt-[0.6667em] mb-0;
     }
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .intro-copy h3 {
+      @apply text-5xl mt-[0.5000em] mb-0;
+    }
+  }
+  .about-section .intro-copy h4 {
+    @apply text-base mt-[1.5000em] mb-0;
+    @apply font-semibold;
+  }
+  .about-section .how-i-work h4 {
+    @apply text-base mt-[1.5000em] mb-0;
+    @apply font-semibold;
+  }
+  .about-section .how-i-work p {
+    @apply text-base mt-[1.5000em] mb-0;
+    @apply font-lato;
+    @apply mt-auto;
+  }
+  @media screen and (width >= 64rem) {
+    .about-section .how-i-work p {
+      @apply text-base mt-[1.5000em] mb-0;
+    }
+  }
+  /*-------------------------------------------------------------*/
+  /* CONTACT FORM SECTION                                        */
+  /*-------------------------------------------------------------*/
+  .contact-form .form-title {
+    @apply text-center mx-auto font-playfair font-semibold text-xl;
   }
   @media screen and (width >= 48rem) {
-    .skills-section h3 {
+    .contact-form .form-title {
       @apply text-3xl;
-      @apply mt-[0.8000em];
-      @apply mb-0;
     }
-  }
-  .skills-section .intro p {
-    @apply text-base;
-    @apply mt-[1.5000em];
-    @apply mb-0;
-    @apply font-lato;
-    @apply mr-auto;
-  }
-  @media screen and (width >= 64rem) {
-    .skills-section .intro p {
-      @apply text-lg;
-      @apply mt-[1.3333em];
-      @apply mb-0;
-    }
-  }
-  @media screen and (width >= 64rem) {
-    .skills-section .intro p {
-      @apply max-w-[65ch];
-    }
-  }
-  /* ------------------------------- */
-  /* CONTACT FORM SECTION */
-  /* ------------------------------- */
-  .contact-form .form-title {
-    @apply max-w-[35ch];
-    @apply font-barlow;
-    @apply font-semibold;
-    @apply text-4xl;
-    @apply mt-[0.6667em];
-    @apply mb-0;
-    @apply text-center;
-    @apply mx-auto;
   }
   @media screen and (width >= 64rem) {
     .contact-form .form-title {
       @apply text-5xl;
-      @apply mt-[0.5000em];
-      @apply mb-0;
     }
   }
-  .contact-form .form-title strong {
-    @apply font-playfair;
-    @apply italic;
-    @apply text-transparent;
-    @apply bg-clip-text;
-    @apply overflow-visible;
-    @apply px-0.5;
-    @apply font-black;
-  }
-  .contact-form .form-grid label, .contact-form .form-grid .form-help {
+  .contact-form label,
+  .contact-form .form-help {
     @apply font-lato;
   }
-  .contact-form .form-grid label {
-    @apply text-xs;
-    @apply uppercase;
-    @apply tracking-wide;
-    @apply font-bold;
+  .contact-form .form-help {
+    @apply text-sm;
   }
-  .contact-form .form-grid input, .contact-form .form-grid textarea {
-    @apply font-lato;
-    @apply leading-tight;
+  .contact-form input,
+  .contact-form textarea {
+    @apply mt-[24px] font-lato leading-tight;
   }
-  /* ------------------------------- */
-  /* CARDS */
-  /* ------------------------------- */
-  .card .skill-description, .card .project-description {
-    @apply text-base;
-    @apply mt-[1.5000em];
-    @apply mb-0;
+  /*-------------------------------------------------------------*/
+  /* CARDS                                                       */
+  /*-------------------------------------------------------------*/
+  .card .overline-text h2, .card .overline-text h3, .card .overline-text h4, .card .overline-text a {
+    @apply mt-0;
+  }
+  .card .skill-description,
+  .card .project-description {
+    @apply text-base mt-[1.5000em] mb-0;
     @apply font-lato;
   }
   @media screen and (width >= 64rem) {
-    .card .skill-description, .card .project-description {
-      @apply text-lg;
-      @apply mt-[1.3333em];
-      @apply mb-0;
+    .card .skill-description,
+    .card .project-description {
+      @apply text-base mt-[1.5000em] mb-0;
     }
   }
+  .card .skill-name,
   .card .project-title {
-    @apply text-left;
-    @apply mr-auto;
-    @apply text-2xl;
-    @apply font-semibold;
-    @apply font-barlow;
-    @apply mt-0;
+    @apply font-playfair text-2xl font-bold mt-0;
   }
-  .card .skill-name {
-    @apply text-left;
-    @apply mr-auto;
-    @apply text-xl;
-    @apply font-semibold;
-    @apply font-barlow;
-    @apply mt-0;
+  .card .project-client-name,
+  .card a {
+    @apply font-lato uppercase tracking-widest;
   }
   .card .project-client-name {
-    @apply text-sm;
-    @apply mt-[1.7143em];
-    @apply mb-0;
-    @apply uppercase;
-    @apply tracking-wide;
-    @apply font-bold;
-    @apply font-lato;
+    @apply text-xs mt-[2.0000em] mb-0;
   }
-  /* ------------------------------- */
-  /* TAGS */
-  /* ------------------------------- */
+  .card a {
+    padding-bottom: 4px;
+  }
+  /*-------------------------------------------------------------*/
+  /* TAGS                                                        */
+  /*-------------------------------------------------------------*/
   .tag-block li {
-    @apply font-semibold;
-    @apply font-lato;
-    @apply text-sm;
+    @apply font-semibold font-lato text-sm;
     text-transform: capitalize;
   }
-  /* ------------------------------- */
-  /* BTNS */
-  /* ------------------------------- */
+  /*-------------------------------------------------------------*/
+  /* BUTTONS                                                     */
+  /*-------------------------------------------------------------*/
   .btn {
-    @apply inline-flex;
-    @apply border;
-    @apply font-bold;
-    @apply py-2;
-    @apply px-4;
-    @apply rounded;
-    @apply shadow;
-    @apply font-lato;
-    @apply transition;
+    @apply inline-flex border py-2 px-4 font-lato uppercase tracking-widest gap-x-2 items-center transition-all duration-300 ease-in-out;
+    border-radius: 9999px;
   }
   .btn.filled {
     @apply border-transparent;
   }
   .btn.ghost {
-    @apply border;
-    @apply border-b-4;
+    @apply border border-b-4;
   }
   .btn.primary.filled, .btn.secondary.filled {
     @apply border-b-4;
   }
-  /* ------------------------------- */
-  /* NAVIGATION*/
-  /* ------------------------------- */
+  .btn.primary:hover, .btn.primary:active, .btn.secondary:hover, .btn.secondary:active {
+    @apply shadow-xl scale-[1.01];
+  }
+  /*-------------------------------------------------------------*/
+  /* NAVIGATION & FOOTER                                         */
+  /*-------------------------------------------------------------*/
   .copyright-footer small {
-    @apply text-xs;
-    @apply mt-[2.0000em];
-    @apply mb-0;
+    @apply text-xs mt-[2.0000em] mb-0;
   }
   .copyright-footer a p {
-    @apply text-center;
+    @apply text-center font-lato;
+  }
+  /*-------------------------------------------------------------*/
+  /* CASE STUDIES                                                */
+  /*-------------------------------------------------------------*/
+  .project-summary h3, .project-closing h3 {
+    @apply font-lato uppercase tracking-widest text-center text-xs;
+  }
+  @media screen and (width >= 64rem) {
+    .project-summary h3, .project-closing h3 {
+      @apply text-left;
+    }
+  }
+  .project-summary p {
+    @apply mt-[24px];
+  }
+  .project-closing p {
+    @apply mt-0;
+  }
+  .case-study .prose ul, .project-summary ul {
+    @apply list-disc;
+    @apply mb-[24px];
+  }
+  .case-study .prose ul li, .case-study .prose p, .project-summary ul li, .project-summary p {
+    @apply text-base mt-[1.5000em] mb-0;
     @apply font-lato;
   }
-  /* ------------------------------- */
-  /* CASE STUDIES */
-  /* ------------------------------- */
-  .case-study .prose {
-    @apply mx-auto;
-    @apply max-w-[65ch];
+  @media screen and (width >= 64rem) {
+    .case-study .prose ul li, .case-study .prose p, .project-summary ul li, .project-summary p {
+      @apply text-base mt-[1.5000em] mb-0;
+    }
   }
-  .case-study h3 {
-    @apply font-barlow;
+  .case-study .prose {
+    @apply mx-auto max-w-[65ch];
+  }
+  .case-study .prose p {
+    @apply mt-[24px];
+  }
+  .case-study .prose h3 {
+    @apply font-playfair;
     @apply font-semibold;
-    @apply text-2xl;
-    @apply mt-[1.0000em];
-    @apply mb-0;
+    @apply text-2xl mt-[1.0000em] mb-0;
   }
   @media screen and (width >= 40rem) {
-    .case-study h3 {
-      @apply text-2xl;
-      @apply mt-[1.0000em];
-      @apply mb-0;
+    .case-study .prose h3 {
+      @apply text-2xl mt-[1.0000em] mb-0;
     }
   }
   @media screen and (width >= 48rem) {
-    .case-study h3 {
-      @apply text-3xl;
-      @apply mt-[0.8000em];
-      @apply mb-0;
-    }
-  }
-  .case-study p {
-    @apply text-base;
-    @apply mt-[1.5000em];
-    @apply mb-0;
-    @apply font-lato;
-  }
-  @media screen and (width >= 64rem) {
-    .case-study p {
-      @apply text-lg;
-      @apply mt-[1.3333em];
-      @apply mb-0;
-    }
-  }
-  .case-study ul {
-    @apply list-disc;
-  }
-  .case-study ul li {
-    @apply text-base;
-    @apply mt-[1.5000em];
-    @apply mb-0;
-    @apply font-lato;
-  }
-  @media screen and (width >= 64rem) {
-    .case-study ul li {
-      @apply text-lg;
-      @apply mt-[1.3333em];
-      @apply mb-0;
+    .case-study .prose h3 {
+      @apply text-3xl mt-[0.8000em] mb-0;
     }
   }
   .case-study .card.project-image figcaption {
-    @apply text-base;
-    @apply mt-[1.5000em];
-    @apply mb-0;
+    @apply text-base mt-[1.5000em] mb-0;
     @apply font-lato;
-    @apply mt-0;
-    @apply italic;
+    @apply mt-0 italic;
   }
   @media screen and (width >= 64rem) {
     .case-study .card.project-image figcaption {
-      @apply text-lg;
-      @apply mt-[1.3333em];
-      @apply mb-0;
+      @apply text-base mt-[1.5000em] mb-0;
     }
   }
   .case-study blockquote {
-    @apply text-2xl;
-    @apply mt-[1.0000em];
-    @apply mb-0;
-    @apply font-black;
-    @apply italic;
-    @apply font-playfair;
-    @apply text-transparent;
-    @apply bg-clip-text;
-    @apply overflow-visible;
-    @apply px-0.5;
-    @apply relative;
+    @apply text-2xl mt-[1.0000em] mb-0;
+    @apply font-black italic font-playfair text-transparent bg-clip-text overflow-visible px-0.5 relative flex flex-row gap-2;
     quotes: "“" "”" "‘" "’";
-    @apply flex;
-    @apply flex-row;
-    @apply gap-2;
   }
   @media screen and (width >= 48rem) {
     .case-study blockquote {
-      @apply text-3xl;
-      @apply mt-[0.8000em];
-      @apply mb-0;
+      @apply text-3xl mt-[0.8000em] mb-0;
     }
   }
   @media screen and (width >= 64rem) {
     .case-study blockquote {
-      @apply text-4xl;
-      @apply mt-[0.6667em];
-      @apply mb-0;
+      @apply text-4xl mt-[0.6667em] mb-0;
     }
   }
   .case-study blockquote::before, .case-study blockquote::after {
-    @apply block;
-    @apply font-playfair;
-    @apply text-7xl;
+    @apply block font-playfair text-7xl;
   }
   @media screen and (width >= 48rem) {
     .case-study blockquote::before, .case-study blockquote::after {
-      @apply absolute;
-      @apply text-8xl;
+      @apply absolute text-8xl;
     }
   }
   @media screen and (width >= 64rem) {
@@ -769,35 +727,43 @@
       right: -0.45em;
     }
   }
-  /* ------------------------------- */
 }
-.skills-section .intro p a, .prose a, .site-header .internal-links a {
+/*-------------------------------------------------------------*/
+/* GLOBAL EXTRA STYLES                                         */
+/*-------------------------------------------------------------*/
+.skills-section .intro p a,
+.prose a,
+.site-header .internal-links a {
   display: inline-block;
   text-decoration: none;
-  @apply relative;
-  @apply font-semibold;
+  @apply relative font-semibold;
 }
-.skills-section .intro p a::after, .prose a::after, .site-header .internal-links a::after {
+.skills-section .intro p a::after,
+.prose a::after,
+.site-header .internal-links a::after {
   content: "";
   display: block;
   position: absolute;
   width: 100%;
-  /* Adjust height and bottom values to work with selected font */
   height: 0.2em;
   bottom: -0.2em;
   @apply transition-all;
 }
-.skills-section .intro p a:hover::after, .prose a:hover::after, .site-header .internal-links a:hover::after {
-  /* Adjust height and bottom values to work with selected font */
+.skills-section .intro p a:hover::after,
+.prose a:hover::after,
+.site-header .internal-links a:hover::after {
   height: 0.2em;
   bottom: -0.3em;
+}
+
+.copyright-footer small {
+  text-align: left;
 }
 
 @layer base {
   /* HEADER
   /* ------------------------------- */
   .skip-to-main-content {
-    @apply bg-matcha-600;
     @apply h-[30px];
     left: 50%;
     padding: 8px;
@@ -924,6 +890,23 @@
   .copyright-footer {
     @apply text-center;
     @apply py-4;
+    @apply w-full;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+  }
+  .copyright-footer .row {
+    @apply flex;
+    @apply flex-row;
+    @apply justify-between;
+  }
+  .copyright-footer .row .btn {
+    width: 44px;
+    height: 44px;
+  }
+  .copyright-footer small {
+    @apply block;
   }
   .copyright-footer .internal-links {
     @apply flex;
@@ -958,489 +941,198 @@
   }
   /* ------------------------------- */
 }
-@layer base {
-  /* DEFAULTS
-  /* ------------------------------- */
-  body {
-    @apply bg-pampas-50;
-  }
-  .logoSVG {
-    @apply fill-matcha-600;
-  }
-  .copyright-footer {
-    @apply bg-pampas-200;
-  }
-  .hero-section, .hero-section.portfolio {
-    @apply bg-matcha-200;
-    @apply bg-linear-to-t/oklch from-pampas-100 via-biscuit-200 via-matcha-200  to-sky-300;
-  }
-  .card {
-    @apply bg-gray-50;
-    @apply border-shark-100;
-  }
-  .tag-block li, .contact-form input, .contact-form textarea {
-    @apply bg-pampas-50;
-    @apply border-pampas-300;
-    @apply text-pampas-800;
-  }
-  .portfolio-list .card:hover, .portfolio-list .card:focus-within {
-    @apply border-shark-100;
-  }
-  .card .project-title, .card .skill-name {
-    @apply text-shark-950;
-  }
-  .card .project-description, .card .skill-description, .card figcaption, .card label {
-    @apply text-shark-700;
-  }
-  .project-client-name {
-    @apply text-matcha-600;
-  }
-  .hero-title, .project-title, .form-title {
-    @apply text-shark-950;
-  }
-  .hero-title strong, .project-title strong, .form-title strong {
-    @apply bg-matcha-600;
-    @apply bg-linear-to-br/oklch from-sky-500 to-matcha-600;
-  }
-  .hero-lede, .hero-section.portfolio .project-description {
-    @apply text-shark-700;
-  }
-  .project-deliverables strong, .project-timeframe strong {
-    @apply text-matcha-600;
-  }
-  .project-deliverables p, .project-timeframe p {
-    @apply text-shark-700;
-  }
-  .skills-section h3 {
-    @apply text-shark-950;
-  }
-  .skills-section .intro p {
-    @apply text-shark-700;
-  }
-  .case-study h3 {
-    @apply text-shark-950;
-  }
-  .case-study p, .case-study ul li {
-    @apply text-shark-700;
-  }
-  .case-study li::marker {
-    @apply text-matcha-600;
-  }
-  .case-study blockquote {
-    @apply bg-matcha-600;
-    @apply bg-linear-to-br/oklch from-sky-500 to-matcha-600;
-  }
-  .case-study blockquote::before, .case-study blockquote:after {
-    @apply text-pampas-200;
-  }
-  .copyright-footer a p, .copyright-footer .site-wrapper small {
-    @apply text-shark-950;
-  }
-  .contact-form {
-    @apply bg-linear-to-b/oklch from-pampas-50 to-pampas-200;
-  }
-  .contact-form input, .contact-form textarea {
-    @apply transition-all;
-  }
-  .btn.primary.filled {
-    @apply bg-matcha-600;
-    @apply text-pampas-50;
-    @apply border-b-matcha-900;
-  }
-  .btn.primary.filled:hover, .btn.primary.filled:active, .btn.primary.filled:focus {
-    @apply bg-matcha-700;
-    @apply border-matcha-900;
-    @apply border-b-matcha-900;
-  }
-  .btn.secondary.filled {
-    @apply bg-biscuit-600;
-    @apply text-pampas-50;
-    @apply border-b-biscuit-900;
-  }
-  .btn.secondary.filled:hover, .btn.secondary.filled:active, .btn.secondary.filled:focus {
-    @apply bg-biscuit-700;
-    @apply border-biscuit-900;
-    @apply border-b-biscuit-900;
-  }
-  #theme-toggle {
-    @apply bg-pampas-50;
-  }
-  #theme-toggle .sun, #theme-toggle .moon {
-    @apply fill-matcha-600;
-  }
-  .prose a, .site-header .internal-links a, .skills-section .intro p a {
-    @apply text-shark-950;
-  }
-  .prose a:after, .site-header .internal-links a:after, .skills-section .intro p a:after {
-    @apply bg-matcha-600;
-    @apply bg-linear-to-br/oklch from-sky-500 to-matcha-600;
-  }
-  .prose a:hover, .prose a:active, .prose a:focus, .site-header .internal-links a:hover, .site-header .internal-links a:active, .site-header .internal-links a:focus, .skills-section .intro p a:hover, .skills-section .intro p a:active, .skills-section .intro p a:focus {
-    @apply text-matcha-600;
-  }
-  @media (prefers-color-scheme: dark) {
-    body {
-      @apply bg-gray-900;
-    }
-    .logoSVG {
-      @apply fill-matcha-400;
-    }
-    .copyright-footer {
-      @apply bg-gray-950;
-    }
-    .hero-section, .hero-section.portfolio {
-      @apply bg-matcha-800;
-      @apply bg-linear-to-t/oklch from-gray-800 via-biscuit-900 via-matcha-800  to-sky-900;
-    }
-    .card {
-      @apply bg-gray-800;
-      @apply border-shark-950;
-    }
-    .tag-block li, .contact-form input, .contact-form textarea {
-      @apply bg-gray-900;
-      @apply border-shark-600;
-      @apply text-shark-300;
-    }
-    .portfolio-list .card:hover, .portfolio-list .card:focus-within {
-      @apply border-shark-950;
-    }
-    .card .project-title, .card .skill-name {
-      @apply text-shark-100;
-    }
-    .card .project-description, .card .skill-description, .card figcaption, .card label {
-      @apply text-shark-300;
-    }
-    .card .form-help {
-      @apply text-biscuit-600;
-    }
-    .project-client-name {
-      @apply text-matcha-400;
-    }
-    .hero-title, .project-title, .form-title {
-      @apply text-shark-100;
-    }
-    .hero-title strong, .project-title strong, .form-title strong {
-      @apply bg-matcha-400;
-      @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-    }
-    .hero-lede, .hero-section.portfolio .project-description {
-      @apply text-shark-300;
-    }
-    .project-deliverables strong, .project-timeframe strong {
-      @apply text-matcha-400;
-    }
-    .project-deliverables p, .project-timeframe p {
-      @apply text-shark-300;
-    }
-    .skills-section h3 {
-      @apply text-shark-100;
-    }
-    .skills-section .intro p {
-      @apply text-shark-300;
-    }
-    .case-study h3 {
-      @apply text-shark-100;
-    }
-    .case-study p, .case-study ul li {
-      @apply text-shark-300;
-    }
-    .case-study li::marker {
-      @apply text-matcha-400;
-    }
-    .case-study blockquote {
-      @apply bg-matcha-400;
-      @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-    }
-    .case-study blockquote::before, .case-study blockquote:after {
-      @apply text-gray-950;
-    }
-    .copyright-footer a p, .copyright-footer .site-wrapper small {
-      @apply text-shark-100;
-    }
-    .contact-form {
-      @apply bg-linear-to-b/oklch from-gray-900 to-gray-950;
-    }
-    .contact-form input, .contact-form textarea {
-      @apply transition-all;
-    }
-    .btn.primary.filled {
-      @apply bg-matcha-600;
-      @apply text-pampas-50;
-      @apply border-b-matcha-900;
-    }
-    .btn.primary.filled:hover, .btn.primary.filled:active, .btn.primary.filled:focus {
-      @apply bg-matcha-700;
-      @apply border-matcha-900;
-      @apply border-b-matcha-900;
-    }
-    .btn.secondary.filled {
-      @apply bg-biscuit-600;
-      @apply text-pampas-50;
-      @apply border-b-biscuit-900;
-    }
-    .btn.secondary.filled:hover, .btn.secondary.filled:active, .btn.secondary.filled:focus {
-      @apply bg-biscuit-700;
-      @apply border-biscuit-900;
-      @apply border-b-biscuit-900;
-    }
-    #theme-toggle {
-      @apply bg-gray-900;
-    }
-    #theme-toggle .sun, #theme-toggle .moon {
-      @apply fill-matcha-400;
-    }
-    .prose a::after, .site-header .internal-links a::after {
-      @apply bg-matcha-400;
-      @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-    }
-    .prose a, .site-header .internal-links a, .skills-section .intro p a {
-      @apply text-shark-100;
-    }
-    .prose a:after, .site-header .internal-links a:after, .skills-section .intro p a:after {
-      @apply bg-matcha-400;
-      @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-    }
-    .prose a:hover, .prose a:active, .prose a:focus, .site-header .internal-links a:hover, .site-header .internal-links a:active, .site-header .internal-links a:focus, .skills-section .intro p a:hover, .skills-section .intro p a:active, .skills-section .intro p a:focus {
-      @apply text-matcha-400;
-    }
-  }
-  /* ------------------------------- */
-  html[data-theme=light] body {
-    @apply bg-pampas-50;
-  }
-  html[data-theme=light] .logoSVG {
-    @apply fill-matcha-600;
-  }
-  html[data-theme=light] .copyright-footer {
-    @apply bg-pampas-200;
-  }
-  html[data-theme=light] .hero-section, html[data-theme=light] .hero-section.portfolio {
-    @apply bg-matcha-200;
-    @apply bg-linear-to-t/oklch from-pampas-100 via-biscuit-200 via-matcha-200  to-sky-300;
-  }
-  html[data-theme=light] .card {
-    @apply bg-gray-50;
-    @apply border-shark-100;
-  }
-  html[data-theme=light] .tag-block li, html[data-theme=light] .contact-form input, html[data-theme=light] .contact-form textarea {
-    @apply bg-pampas-50;
-    @apply border-pampas-300;
-    @apply text-pampas-800;
-  }
-  html[data-theme=light] .portfolio-list .card:hover, html[data-theme=light] .portfolio-list .card:focus-within {
-    @apply border-shark-100;
-  }
-  html[data-theme=light] .card .project-title, html[data-theme=light] .card .skill-name {
-    @apply text-shark-950;
-  }
-  html[data-theme=light] .card .project-description, html[data-theme=light] .card .skill-description, html[data-theme=light] .card figcaption, html[data-theme=light] .card label {
-    @apply text-shark-700;
-  }
-  html[data-theme=light] .project-client-name {
-    @apply text-matcha-600;
-  }
-  html[data-theme=light] .hero-title, html[data-theme=light] .project-title, html[data-theme=light] .form-title {
-    @apply text-shark-950;
-  }
-  html[data-theme=light] .hero-title strong, html[data-theme=light] .project-title strong, html[data-theme=light] .form-title strong {
-    @apply bg-matcha-600;
-    @apply bg-linear-to-br/oklch from-sky-500 to-matcha-600;
-  }
-  html[data-theme=light] .hero-lede, html[data-theme=light] .hero-section.portfolio .project-description {
-    @apply text-shark-700;
-  }
-  html[data-theme=light] .project-deliverables strong, html[data-theme=light] .project-timeframe strong {
-    @apply text-matcha-600;
-  }
-  html[data-theme=light] .project-deliverables p, html[data-theme=light] .project-timeframe p {
-    @apply text-shark-700;
-  }
-  html[data-theme=light] .skills-section h3 {
-    @apply text-shark-950;
-  }
-  html[data-theme=light] .skills-section .intro p {
-    @apply text-shark-700;
-  }
-  html[data-theme=light] .case-study h3 {
-    @apply text-shark-950;
-  }
-  html[data-theme=light] .case-study p, html[data-theme=light] .case-study ul li {
-    @apply text-shark-700;
-  }
-  html[data-theme=light] .case-study li::marker {
-    @apply text-matcha-600;
-  }
-  html[data-theme=light] .case-study blockquote {
-    @apply bg-matcha-600;
-    @apply bg-linear-to-br/oklch from-sky-500 to-matcha-600;
-  }
-  html[data-theme=light] .case-study blockquote::before, html[data-theme=light] .case-study blockquote:after {
-    @apply text-pampas-200;
-  }
-  html[data-theme=light] .copyright-footer a p, html[data-theme=light] .copyright-footer .site-wrapper small {
-    @apply text-shark-950;
-  }
-  html[data-theme=light] .contact-form {
-    @apply bg-linear-to-b/oklch from-pampas-50 to-pampas-200;
-  }
-  html[data-theme=light] .contact-form input, html[data-theme=light] .contact-form textarea {
-    @apply transition-all;
-  }
-  html[data-theme=light] .btn.primary.filled {
-    @apply bg-matcha-600;
-    @apply text-pampas-50;
-    @apply border-b-matcha-900;
-  }
-  html[data-theme=light] .btn.primary.filled:hover, html[data-theme=light] .btn.primary.filled:active, html[data-theme=light] .btn.primary.filled:focus {
-    @apply bg-matcha-700;
-    @apply border-matcha-900;
-    @apply border-b-matcha-900;
-  }
-  html[data-theme=light] .btn.secondary.filled {
-    @apply bg-biscuit-600;
-    @apply text-pampas-50;
-    @apply border-b-biscuit-900;
-  }
-  html[data-theme=light] .btn.secondary.filled:hover, html[data-theme=light] .btn.secondary.filled:active, html[data-theme=light] .btn.secondary.filled:focus {
-    @apply bg-biscuit-700;
-    @apply border-biscuit-900;
-    @apply border-b-biscuit-900;
-  }
-  html[data-theme=light] #theme-toggle {
-    @apply bg-pampas-50;
-  }
-  html[data-theme=light] #theme-toggle .sun, html[data-theme=light] #theme-toggle .moon {
-    @apply fill-matcha-600;
-  }
-  html[data-theme=light] .prose a, html[data-theme=light] .site-header .internal-links a, html[data-theme=light] .skills-section .intro p a {
-    @apply text-shark-950;
-  }
-  html[data-theme=light] .prose a:after, html[data-theme=light] .site-header .internal-links a:after, html[data-theme=light] .skills-section .intro p a:after {
-    @apply bg-matcha-600;
-    @apply bg-linear-to-br/oklch from-sky-500 to-matcha-600;
-  }
-  html[data-theme=light] .prose a:hover, html[data-theme=light] .prose a:active, html[data-theme=light] .prose a:focus, html[data-theme=light] .site-header .internal-links a:hover, html[data-theme=light] .site-header .internal-links a:active, html[data-theme=light] .site-header .internal-links a:focus, html[data-theme=light] .skills-section .intro p a:hover, html[data-theme=light] .skills-section .intro p a:active, html[data-theme=light] .skills-section .intro p a:focus {
-    @apply text-matcha-600;
-  }
-  html[data-theme=dark] body {
-    @apply bg-gray-900;
-  }
-  html[data-theme=dark] .logoSVG {
-    @apply fill-matcha-400;
-  }
-  html[data-theme=dark] .copyright-footer {
-    @apply bg-gray-950;
-  }
-  html[data-theme=dark] .hero-section, html[data-theme=dark] .hero-section.portfolio {
-    @apply bg-matcha-800;
-    @apply bg-linear-to-t/oklch from-gray-800 via-biscuit-900 via-matcha-800  to-sky-900;
-  }
-  html[data-theme=dark] .card {
-    @apply bg-gray-800;
-    @apply border-shark-950;
-  }
-  html[data-theme=dark] .tag-block li, html[data-theme=dark] .contact-form input, html[data-theme=dark] .contact-form textarea {
-    @apply bg-gray-900;
-    @apply border-shark-600;
-    @apply text-shark-300;
-  }
-  html[data-theme=dark] .portfolio-list .card:hover, html[data-theme=dark] .portfolio-list .card:focus-within {
-    @apply border-shark-950;
-  }
-  html[data-theme=dark] .card .project-title, html[data-theme=dark] .card .skill-name {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .card .project-description, html[data-theme=dark] .card .skill-description, html[data-theme=dark] .card figcaption, html[data-theme=dark] .card label {
-    @apply text-shark-300;
-  }
-  html[data-theme=dark] .hero-lede, html[data-theme=dark] .hero-section.portfolio .project-description {
-    @apply text-shark-300;
-  }
-  html[data-theme=dark] .project-client-name {
-    @apply text-matcha-400;
-  }
-  html[data-theme=dark] .hero-title, html[data-theme=dark] .project-title, html[data-theme=dark] .form-title {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .hero-title strong, html[data-theme=dark] .project-title strong, html[data-theme=dark] .form-title strong {
-    @apply bg-matcha-400;
-    @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-  }
-  html[data-theme=dark] .project-deliverables strong, html[data-theme=dark] .project-timeframe strong {
-    @apply text-matcha-400;
-  }
-  html[data-theme=dark] .project-deliverables p, html[data-theme=dark] .project-timeframe p {
-    @apply text-shark-300;
-  }
-  html[data-theme=dark] .skills-section h3 {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .skills-section .intro p {
-    @apply text-shark-300;
-  }
-  html[data-theme=dark] .skills-section .intro p a:hover {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .case-study h3 {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .case-study p, html[data-theme=dark] .case-study ul li {
-    @apply text-shark-300;
-  }
-  html[data-theme=dark] .case-study li::marker {
-    @apply text-matcha-400;
-  }
-  html[data-theme=dark] .case-study blockquote {
-    @apply bg-matcha-400;
-    @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-  }
-  html[data-theme=dark] .case-study blockquote::before, html[data-theme=dark] .case-study blockquote:after {
-    @apply text-gray-950;
-  }
-  html[data-theme=dark] .copyright-footer a p, html[data-theme=dark] .copyright-footer .site-wrapper small, html[data-theme=dark] .copyright-footer .site-wrapper small a {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .contact-form {
-    @apply bg-linear-to-b/oklch from-gray-900 to-gray-950;
-  }
-  html[data-theme=dark] .contact-form input, html[data-theme=dark] .contact-form textarea {
-    @apply transition-all;
-  }
-  html[data-theme=dark] .btn.primary.filled {
-    @apply bg-matcha-600;
-    @apply text-pampas-50;
-    @apply border-b-matcha-900;
-  }
-  html[data-theme=dark] .btn.primary.filled:hover, html[data-theme=dark] .btn.primary.filled:active, html[data-theme=dark] .btn.primary.filled:focus {
-    @apply bg-matcha-700;
-    @apply border-matcha-900;
-    @apply border-b-matcha-900;
-  }
-  html[data-theme=dark] .btn.secondary.filled {
-    @apply bg-biscuit-600;
-    @apply text-pampas-50;
-    @apply border-b-biscuit-900;
-  }
-  html[data-theme=dark] .btn.secondary.filled:hover, html[data-theme=dark] .btn.secondary.filled:active, html[data-theme=dark] .btn.secondary.filled:focus {
-    @apply bg-biscuit-700;
-    @apply border-biscuit-900;
-    @apply border-b-biscuit-900;
-  }
-  html[data-theme=dark] #theme-toggle {
-    @apply bg-gray-900;
-  }
-  html[data-theme=dark] #theme-toggle .sun, html[data-theme=dark] #theme-toggle .moon {
-    @apply fill-matcha-400;
-  }
-  html[data-theme=dark] .prose a, html[data-theme=dark] .site-header .internal-links a, html[data-theme=dark] .skills-section .intro p a {
-    @apply text-shark-100;
-  }
-  html[data-theme=dark] .prose a:after, html[data-theme=dark] .site-header .internal-links a:after, html[data-theme=dark] .skills-section .intro p a:after {
-    @apply bg-matcha-400;
-    @apply bg-linear-to-br/oklch from-matcha-200 to-matcha-400;
-  }
-  html[data-theme=dark] .prose a:hover, html[data-theme=dark] .prose a:active, html[data-theme=dark] .prose a:focus, html[data-theme=dark] .site-header .internal-links a:hover, html[data-theme=dark] .site-header .internal-links a:active, html[data-theme=dark] .site-header .internal-links a:focus, html[data-theme=dark] .skills-section .intro p a:hover, html[data-theme=dark] .skills-section .intro p a:active, html[data-theme=dark] .skills-section .intro p a:focus {
-    @apply text-matcha-400;
-  }
-  /* ------------------------------- */
+[data-theme=light] {
+  /* BORDERS */
+  --border-default: var(--neutral-100);
+  /* ACCENTS */
+  --accent-pale: var(--primary-50);
+  --accent-main: var(--primary-600);
+  /* PRIMARY ACTIONS */
+  --primary-action: var(--primary-500);
+  --primary-action-hover: var(--primary-700);
+  --border-primary-action: var(--primary-action);
+  --border-primary-action-hover: var(--primary-action-hover);
+  --primary-on-action: var(--foundation-white);
+  /* SECONDARY ACTIONS */
+  --secondary-action: var(--secondary-500);
+  --secondary-action-hover: var(--secondary-700);
+  --border-secondary-action: var(--secondary-action);
+  --border-secondary-action-hover: var(--secondary-action-hover);
+  --secondary-on-action: var(--foundation-white);
+  /* SURFACES */
+  --surface: var(--neutral-100);
+  --surface-raised: var(--neutral-50);
+  /* TYPOGRAPHY */
+  --headings: var(--secondary-600);
+  --body-text: var(--neutral-600);
+  /* TAGS */
+  --tag-border-default: var(--primary-100);
+  --tag-background-default: var(--primary-100);
+  --tag-border-onraised: var(--neutral-100);
+  --tag-background-onraised: var(--neutral-100);
+}
+[data-theme=light] .card a {
+  color: var(--foundation-black);
+}
+
+[data-theme=dark] {
+  /* BORDERS */
+  --border-default: var(--secondary-700);
+  /* ACCENTS */
+  --accent-pale: var(--secondary-800);
+  --accent-main: var(--primary-300);
+  /* PRIMARY ACTIONS */
+  --primary-action: var(--primary-500);
+  --primary-action-hover: var(--primary-700);
+  --border-primary-action: var(--primary-action);
+  --border-primary-action-hover: var(--primary-action-hover);
+  --primary-on-action: var(--foundation-white);
+  /* SECONDARY ACTIONS */
+  --secondary-action: var(--secondary-400);
+  --secondary-action-hover: var(--secondary-700);
+  --border-secondary-action: var(--secondary-action);
+  --border-secondary-action-hover: var(--secondary-action-hover);
+  --secondary-on-action: var(--foundation-white);
+  /* SURFACES */
+  --surface: var(--secondary-900);
+  --surface-raised: var(--secondary-700);
+  /* TYPOGRAPHY */
+  --headings: var(--neutral-100);
+  --body-text: var(--secondary-300);
+  /* TAGS */
+  --tag-border-default: var(--secondary-700);
+  --tag-background-default: var(--secondary-700);
+  --tag-border-onraised: var(--secondary-800);
+  --tag-background-onraised: var(--secondary-800);
+}
+[data-theme=dark] .card a {
+  color: var(--foundation-white);
+}
+
+/*-------------------------------------------------------------*/
+/* GLOBAL COLOR STYLES                                         */
+/*-------------------------------------------------------------*/
+body, html {
+  background: var(--surface);
+  color: var(--body-text);
+}
+
+figure.logo svg {
+  fill: var(--primary-action);
+}
+
+.btn.primary, .btn.switch,
+button.primary,
+button.switch {
+  background: var(--primary-action);
+  border: 1px solid var(--border-primary-action);
+  color: var(--primary-on-action);
+}
+.btn.primary svg, .btn.switch svg,
+button.primary svg,
+button.switch svg {
+  fill: var(--primary-on-action);
+}
+.btn.primary:hover, .btn.primary:active, .btn.switch:hover, .btn.switch:active,
+button.primary:hover,
+button.primary:active,
+button.switch:hover,
+button.switch:active {
+  background: var(--primary-action-hover);
+  border: 1px solid var(--border-primary-action-hover);
+}
+.btn.secondary,
+button.secondary {
+  background: var(--secondary-action);
+  border: 1px solid var(--border-secondary-action);
+  color: var(--secondary-on-action);
+}
+.btn.secondary svg,
+button.secondary svg {
+  fill: var(--primary-on-action);
+}
+.btn.secondary:hover, .btn.secondary:active,
+button.secondary:hover,
+button.secondary:active {
+  background: var(--secondary-action-hover);
+  border: 1px solid var(--border-secondary-action-hover);
+}
+
+.hero-section,
+.contact-form,
+.copyright-footer {
+  background: var(--accent-pale);
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--headings);
+}
+
+.overline-text {
+  color: var(--accent-main);
+}
+.overline-text h1, .overline-text h2, .overline-text h3, .overline-text h4, .overline-text h5 {
+  color: var(--accent-main);
+}
+
+.meta-col h3,
+.client p,
+.project-summary h3, .project-closing h3 {
+  color: var(--accent-main);
+}
+
+.tag-block li {
+  border: 1px solid var(--tag-border-default);
+  background: var(--tag-border-default);
+}
+
+.prose ul li::marker {
+  color: var(--accent-main);
+}
+
+/*-------------------------------------------------------------*/
+/* CARDS & COMPONENTS                                          */
+/*-------------------------------------------------------------*/
+.card {
+  border: 1px solid var(--border-default);
+  background: var(--surface-raised);
+}
+.card .tag-block li {
+  border: 1px solid var(--tag-border-onraised);
+  background: var(--tag-border-onraised);
+}
+.card a {
+  border-bottom: 1px solid var(--primary-action);
+}
+.card a .svg-inline--fa {
+  color: var(--primary-action);
+}
+.card a:hover, .card a:active, .card a:focus {
+  border-bottom: 1px solid var(--primary-action-hover);
+}
+.card a:hover .svg-inline--fa, .card a:active .svg-inline--fa, .card a:focus .svg-inline--fa {
+  color: var(--primary-action-hover);
+}
+.card a:focus {
+  outline: 2px solid steelblue;
+}
+.card figure {
+  background: var(--foundation-white);
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+}
+.contact-form input:active,
+.contact-form textarea:active {
+  border: 1px solid var(--body-text);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid steelblue;
+}
+.contact-form .form-help .svg-inline--fa {
+  color: var(--accent-main) !important;
 }
