@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 .env
 tina/__generated__
+
+.vercel
